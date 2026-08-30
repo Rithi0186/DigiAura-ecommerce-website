@@ -286,7 +286,7 @@ Project Details: ${description}`;
                 <a href="https://wa.me/919345839889" target="_blank" rel="noreferrer" className="contact-method">
                   <i className="fab fa-whatsapp"></i> Talk to us on WhatsApp &rarr;
                 </a>
-                <a href="https://www.instagram.com/madeby_digiaura.in/" target="_blank" rel="noreferrer" className="contact-method">
+                <a href="https://www.instagram.com/digiaura.official/" target="_blank" rel="noreferrer" className="contact-method">
                   <i className="fab fa-instagram"></i> Follow us on Instagram &rarr;
                 </a>
                 <a href="mailto:tmaincharacter01@gmail.com" className="contact-method">

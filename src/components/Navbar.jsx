@@ -10,19 +10,30 @@ function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 30);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close mobile menu whenever location changes
+  useEffect(() => {
+    setMenuActive(false);
+  }, [location]);
+
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="container nav-container">
-        <Link to="/" className="logo-container">
+        <Link to="/" className="logo-container" onClick={() => setMenuActive(false)}>
           <img src={digiauraLogo} alt="DigiAura logo" className="brand-logo" />
           <span className="logo-descriptor">Made for growing businesses.</span>
         </Link>
+
+        {/* Mobile menu backdrop shadow */}
+        {menuActive && (
+          <div className="nav-backdrop" onClick={() => setMenuActive(false)} />
+        )}
+
         <ul className={`nav-links ${menuActive ? 'active' : ''}`}>
           <li>
             <Link to="/" onClick={() => setMenuActive(false)}>
@@ -31,7 +42,7 @@ function Navbar() {
           </li>
           <li>
             <Link to="/testimonials" onClick={() => setMenuActive(false)}>
-              Testimonial
+              Testimonials
             </Link>
           </li>
           <li>
@@ -67,7 +78,14 @@ function Navbar() {
             )}
           </li>
         </ul>
-        <div className="hamburger" onClick={() => setMenuActive(!menuActive)}>
+
+        <div 
+          className="hamburger" 
+          onClick={() => setMenuActive(!menuActive)}
+          aria-label="Toggle navigation"
+          role="button"
+          tabIndex={0}
+        >
           <i className={`fas ${menuActive ? 'fa-times' : 'fa-bars'}`}></i>
         </div>
       </div>

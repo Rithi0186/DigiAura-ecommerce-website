@@ -24,7 +24,7 @@ function Footer() {
               <div className="footer-col">
                   <h4>Connect</h4>
                   <ul>
-                      <li><a href="https://www.instagram.com/madeby_digiaura.in/" target="_blank" rel="noreferrer"><i className="fab fa-instagram"></i> Instagram</a></li>
+                      <li><a href="https://www.instagram.com/digiaura.official/" target="_blank" rel="noreferrer"><i className="fab fa-instagram"></i> Instagram</a></li>
                       <li><a href="https://wa.me/919345839889" target="_blank" rel="noreferrer"><i className="fab fa-whatsapp"></i> WhatsApp</a></li>
                   </ul>
               </div>
